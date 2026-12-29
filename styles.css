@@ -1,0 +1,317 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --paper: #f8f3e7;
+  --ink: #38251f;
+  --gold: #a88435;
+  --gold-dark: #80602d;
+  --gold-muted: #92702e;
+  --btn-bg: #8a713c;
+  --btn-border: #9a7938;
+  --olive: #68704d;
+}
+
+html {
+  height: -webkit-fill-available;
+  min-height: 100%;
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: center;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 15% 15%, rgba(190, 160, 91, 0.09), transparent 38%),
+    radial-gradient(ellipse at 85% 85%, rgba(190, 160, 91, 0.08), transparent 38%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(125, 99, 51, 0.018) 0,
+      rgba(125, 99, 51, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed ornamental frame sits behind cards so scrolling text never overlaps it */
+body::before {
+  content: '';
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(168, 132, 53, 0.28);
+  outline-offset: 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.corner {
+  position: fixed;
+  z-index: 1;
+  color: var(--gold);
+  font-size: clamp(42px, 11vw, 78px);
+  line-height: 1;
+  opacity: 0.8;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.corner.tl {
+  top: 13px;
+  left: 17px;
+  -webkit-transform: rotate(-25deg);
+  transform: rotate(-25deg);
+}
+
+.corner.br {
+  bottom: 13px;
+  right: 17px;
+  -webkit-transform: rotate(155deg);
+  transform: rotate(155deg);
+}
+
+.corner.tr {
+  top: 17px;
+  right: 20px;
+  -webkit-transform: rotate(75deg) scale(0.7);
+  transform: rotate(75deg) scale(0.7);
+  opacity: 0.45;
+}
+
+.corner.bl {
+  bottom: 17px;
+  left: 20px;
+  -webkit-transform: rotate(-105deg) scale(0.7);
+  transform: rotate(-105deg) scale(0.7);
+  opacity: 0.45;
+}
+
+/* Default (no-JS fallback, e.g. iOS WhatsApp Quick Look): all cards stack cleanly */
+.page {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100svh;
+  padding: max(48px, env(safe-area-inset-top))
+           max(30px, env(safe-area-inset-right))
+           max(48px, env(safe-area-inset-bottom))
+           max(30px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+.js-only {
+  display: none;
+}
+
+/* Interactive multi-page mode activates automatically when JS runs (Safari, Chrome, Desktop) */
+.js-enabled .page {
+  display: none;
+}
+
+.js-enabled .page.active {
+  display: flex;
+  -webkit-animation: fade 0.65s ease both;
+  animation: fade 0.65s ease both;
+}
+
+.js-enabled .js-only {
+  display: inline-block;
+}
+
+@-webkit-keyframes fade {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(8px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 540px;
+  padding: clamp(35px, 7vw, 58px) clamp(22px, 6vw, 42px);
+  background: rgba(255, 252, 244, 0.9);
+  border: 1px solid rgba(168, 132, 53, 0.65);
+  box-shadow: 0 8px 28px rgba(89, 67, 31, 0.08);
+  position: relative;
+}
+
+.card::before,
+.card::after {
+  content: '❧';
+  display: block;
+  color: var(--gold);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.card::before {
+  margin-bottom: 15px;
+}
+
+.card::after {
+  margin-top: 20px;
+  -webkit-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+.small {
+  letter-spacing: 3px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.leaf {
+  color: var(--gold);
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+h1,
+.couple-signature {
+  font-size: clamp(36px, 9vw, 48px);
+  font-weight: normal;
+  color: var(--gold-dark);
+  line-height: 1.12;
+  margin: 18px 0;
+}
+
+h2 {
+  font-size: clamp(20px, 5vw, 25px);
+  font-weight: normal;
+  margin: 18px 0 10px;
+}
+
+.guest-name {
+  color: var(--gold-dark);
+  font-size: clamp(22px, 6vw, 27px);
+}
+
+p {
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+.date {
+  color: var(--gold-muted);
+  letter-spacing: 2px;
+}
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 20px;
+  margin: 12px 0;
+}
+
+.nav-actions {
+  margin-top: 10px;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--btn-border);
+  border-radius: 2px;
+  background: var(--btn-bg);
+  color: #fffdf6;
+  padding: 13px 20px;
+  margin: 8px 5px 0;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:active,
+.btn:focus-visible {
+  background: var(--olive);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+#musicToggle {
+  position: fixed;
+  right: max(20px, calc(12px + env(safe-area-inset-right)));
+  bottom: max(20px, calc(12px + env(safe-area-inset-bottom)));
+  z-index: 10;
+  display: none;
+  border-radius: 24px;
+  padding: 10px 15px;
+  margin: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding: max(38px, env(safe-area-inset-top))
+             max(24px, env(safe-area-inset-right))
+             max(38px, env(safe-area-inset-bottom))
+             max(24px, env(safe-area-inset-left));
+  }
+
+  body::before {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .card {
+    padding: 34px 19px;
+  }
+
+  .btn {
+    padding: 12px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-enabled .page.active {
+    -webkit-animation: none;
+    animation: none;
+  }
+}
